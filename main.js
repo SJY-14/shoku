@@ -32,7 +32,7 @@ const FLOW = {
       ['Serve', 'The finished meal is carried along the serving rails and presented at the front.'],
       ['Return & wash', 'Return the dishes. Leftovers go to the waste path, and dishes are washed with water from the hot-water store.'],
     ],
-    note: 'Home appliance design concept. The public illustration above is not the detailed CAD. The described functions are design targets, not demonstrated performance. Engineering targets: home-cooked quality, at least ten dishes, zero routine internal maintenance by the user.'
+    note: 'Home appliance — the detailed CAD above. Engineering targets: home-cooked quality, at least ten dishes, zero routine internal maintenance by the user.'
   },
   site: {
     steps: [
@@ -42,7 +42,7 @@ const FLOW = {
       ['Serve', 'Design estimate: 7.5 gyudon meals per hour from one machine, zero operator touches per meal.'],
       ['Return & wash', 'The returned bowl stays on the carousel: flipped, emptied, soaked, washed and dried in place.'],
     ],
-    note: 'Shared-site variant from our earlier concept study (not the home appliance design). Figures are design calculations, untested.'
+    note: 'Shared-site variant from our earlier concept study (not the model above). Figures are design calculations, untested.'
   }
 };
 const stepsEl = document.getElementById('steps'), noteEl = document.getElementById('flow-note');
@@ -84,7 +84,7 @@ const LOOP = [
   { t: 'Goals → hard constraints', d: 'Product goals become falsifiable engineering requirements: ten dishes at home-cooked quality, zero routine internal maintenance, a meal within an hour. Nothing passes on “looks plausible”.', m: '10', ml: 'required dishes, each with defined core elements' },
   { t: 'Independent concepts', d: 'Several AI design agents work in isolated contexts from a blank page, so they cannot copy one another. Each must show how all requirements hold in one design.', m: '10', ml: 'independent concepts submitted per round' },
   { t: 'Cross-falsification', d: 'Agents attack each other’s designs, and different model families review each other. In one review a claim of 51 feasible dishes from 30 ingredient bins was corrected to 18.', m: '51 → 18', ml: 'an over-claim caught before it reached a decision' },
-  { t: 'Detailed engineering', d: 'The surviving concept is built as real CAD, checked by re-importing every solid, swept for collisions, and coupled to load, heat, water and timing models. Errors are found and fixed by the loop itself.', m: '706', ml: 'part numbers and 4,580 placements in one full-layout register; an earlier 378-part STEP re-imported all 2,127 solids (CAD results)' },
+  { t: 'Detailed engineering', d: 'The surviving concept is built as real CAD, checked by re-importing every solid, swept for collisions, and coupled to load, heat, water and timing models. Errors are found and fixed by the loop itself.', m: '706', ml: 'part numbers and 4,580 placements in the latest full-layout register (F1693); an earlier 378-part STEP re-imported all 2,127 solids' },
   { t: 'Reproduce, then decide', d: 'Every number is traced to a source and recomputed before it is accepted. In one simulation a mechanism lost its travel under load and wear; the loop changed the geometry and recovered the margin.', m: '−0.062 → +0.108 mm', ml: 'travel margin restored after a load-and-wear check' },
 ];
 const nodes = [...document.querySelectorAll('.node')], run = document.querySelector('.ring-run');
@@ -108,16 +108,25 @@ loopTimer = setInterval(() => showLoop((li + 1) % LOOP.length), 5000);
 
 // drawing gallery (revisions kept separate)
 const G = {
-  concept: { note: 'Functional diagrams, not an engineering layout.', items: [
-    ['overview', 'The meal machine', 'Four conceptual functions: ingredients, preparation, serving and cleanup.'],
-    ['meal-cycle', 'One complete meal cycle', 'From replenishing ingredients to returning used dishes.'],
+  f1693: { note: 'F1693 — the latest full-layout register: 706 part numbers, 4,580 placements. Some supports and connections are still under design.', items: [
+    ['f1693-hero', 'Inside the meal machine', 'With the outer panels hidden, the serving rails, cooking stations and lower service bay can be seen together.'],
+    ['f1693-cut-right', 'Inside the service bay', 'A vertical cutaway exposes the lower equipment and the space beneath the cooking stations.'],
+    ['f1693-front', 'Front elevation', 'The two serving positions face the viewer. Some supports and connections are still under design.'],
+    ['f1693-plan', 'Plan view', 'Looking down through the open frame shows how the feed and serving areas share the footprint.'],
+    ['f1693-cut-plan', 'Across the cooking level', 'A horizontal cutaway shows the arrangement beneath the upper mechanisms.'],
   ]},
-  use: { note: 'Two potential deployment scenarios; neither is operating today.', items: [
-    ['home-use', 'At home', 'A home appliance scenario under exploration.'],
-    ['shared-use', 'At a shared site', 'A direct meal service scenario under exploration.'],
+  f1784: { note: 'F1784 — a separate lid, lift and drive lane (184 placements) developed after F1693. Not yet merged into the full layout.', items: [
+    ['f1784-low', 'Lid raised clear', 'The lid stands nearly upright in the first modeled position of this separate lift assembly.'],
+    ['f1784-high', 'Lid turned flat', 'The same lane at the second modeled position. The two views do not establish a collision-free motion.'],
   ]},
-  engineering: { note: 'Public overview of our design approach. Physical validation remains ahead.', items: [
-    ['engineering', 'The engineering loop', 'Parallel exploration, independent review, modelling and revision.'],
+  f572: { note: 'F572 — an earlier complete assembly (378 part numbers, 2,127 solids). Shown for its sections and serving sequence; later revisions changed parts of it.', items: [
+    ['f572-vertical-a', 'A–A · Cooking chambers', 'A vertical section through the pan chambers and rear power plate.'],
+    ['f572-vertical-b', 'B–B · Return path', 'This section places the food path and wet return in the same view.'],
+    ['f572-metering', 'G–G · Ingredient metering', 'A local section shows the raw-side metering station and its pan.'],
+    ['f572-heater', 'L–L · Cooking station', 'An internal view of the left cooking station and heat source.'],
+    ['f572-seated', '1 / Plate seated', 'Selected left-lane parts in the starting position.'],
+    ['f572-outside', '2 / Plate drawn out', 'The plate has moved forward along the rails in the second modeled pose.'],
+    ['f572-offered', '3 / Plate presented', 'The plate raised and turned. A design comparison, with the drive and guards omitted.'],
   ]},
 };
 const grid = document.getElementById('grid'), gnote = document.getElementById('gnote');
@@ -125,7 +134,7 @@ const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-im
 function showGallery(key) {
   const g = G[key];
   gnote.textContent = g.note;
-  grid.innerHTML = g.items.map(([f, t, c]) => `<figure class="shot" data-f="${f}" data-t="${t}" data-c="${c}"><img loading="lazy" src="assets/public/${f}.svg" alt="${t}"><figcaption><b>${t}</b><span>${c}</span></figcaption></figure>`).join('');
+  grid.innerHTML = g.items.map(([f, t, c]) => `<figure class="shot" data-f="${f}" data-t="${t}" data-c="${c}"><img loading="lazy" src="assets/design/thumb/${f}.png" alt="${t}"><figcaption><b>${t}</b><span>${c}</span></figcaption></figure>`).join('');
   grid.classList.remove('fade'); void grid.offsetWidth; grid.classList.add('fade');
 }
 document.querySelectorAll('.gtabs button').forEach(b => b.addEventListener('click', () => {
@@ -134,10 +143,10 @@ document.querySelectorAll('.gtabs button').forEach(b => b.addEventListener('clic
 }));
 grid.addEventListener('click', e => {
   const fig = e.target.closest('.shot'); if (!fig) return;
-  lbImg.src = `assets/public/${fig.dataset.f}.svg`; lbImg.alt = fig.dataset.t;
+  lbImg.src = `assets/design/${fig.dataset.f}.png`; lbImg.alt = fig.dataset.t;
   lbCap.innerHTML = `<b>${fig.dataset.t}</b> — ${fig.dataset.c}`;
   lb.hidden = false;
 });
 lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-x')) lb.hidden = true; });
 addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
-showGallery('concept');
+showGallery('f1693');
