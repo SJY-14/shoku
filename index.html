@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOKU — meals that cook, serve and clean up themselves</title>
+<meta name="description" content="SHOKU is building a meal machine that stores ingredients, cooks and serves complete meals, and washes the dishes — designed with an AI engineering loop.">
+<meta property="og:site_name" content="SHOKU">
+<meta property="og:title" content="SHOKU — meals that cook, serve and clean up themselves">
+<meta property="og:description" content="SHOKU is building a meal machine that stores ingredients, cooks and serves complete meals, and washes the dishes — designed with an AI engineering loop.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="vendor/model-viewer-3.5.0-syoku.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top"><img src="assets/mark.svg" alt=""><span>SHOKU</span></a>
+  <div class="links">
+    <a href="#machine">Machine</a><a href="#drawings">Concepts</a><a href="#market">Market</a><a href="#why">Why us</a><a href="#loop">Design loop</a><a href="#team">Team</a>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-logo reveal"><img src="assets/logo.png" alt="SHOKU logo: the character 食 inside one brush stroke circle"></div>
+  <div class="hero-copy reveal">
+    <p class="eyebrow">食 · SHOKU · “meal”</p>
+    <h1>Meals that cook, serve and clean&nbsp;up themselves.</h1>
+    <p class="lede">SHOKU is building a machine that stores ingredients, cooks a complete single-portion meal, serves it, and washes the dishes after you return them. Our engineering target is for people only to restock.</p>
+    <div class="cta"><a class="btn" href="#machine">See the machine</a><a class="btn ghost" href="#loop">How we design it</a></div>
+  </div>
+  <a class="scroll" href="#machine" aria-label="scroll">↓</a>
+</header>
+
+<section id="machine" class="section">
+  <div class="sec-head reveal"><span class="num">01</span><h2>Explore the meal machine</h2><p>Rotate the public concept illustration and use <b>Layers</b> to explore its functional groups. This model is a deliberately abstract illustration, not the working CAD: its geometry, dimensions, proportions and relative positions do not represent an engineering layout. <b>Engineering design in progress:</b> we have yet to build a physical prototype, validate performance or release a design for manufacture.</p></div>
+  <div class="machine">
+    <div class="viewer reveal">
+      <model-viewer id="mv" src="assets/public-concept.glb" poster="assets/public/overview.svg"
+        alt="Abstract functional blocks for ingredients, preparation, serving and cleanup; not actual CAD"
+        camera-controls touch-action="pan-y" camera-orbit="15deg 65deg 115%" field-of-view="26deg"
+        loading="lazy" shadow-intensity="0.42" exposure="1.05" interaction-prompt="none"></model-viewer>
+      <details class="mv-layers" hidden>
+        <summary>Layers</summary>
+        <div id="mv-choices"></div>
+        <button type="button" id="mv-reset">Reset view</button>
+      </details>
+      <a class="tag" href="assets/public/overview.svg">Concept illustration · not CAD</a>
+    </div>
+    <div class="flow reveal">
+      <div class="toggle" role="tablist">
+        <button class="on" data-mode="home">At home</button>
+        <button data-mode="site">At a shared site</button>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <p class="fine" id="flow-note"></p>
+    </div>
+  </div>
+  <div class="dishes reveal">
+    <p class="label">Engineering target: one machine, at least ten everyday dishes</p>
+    <div class="chips">
+      <span>Gyudon</span><span>Fried rice</span><span>Carbonara</span><span>Katsudon</span><span>Beef stew</span>
+      <span>Omurice</span><span>Gratin</span><span>Gyoza &amp; rice</span><span>Okonomiyaki</span><span>Bibimbap</span>
+    </div>
+    <p class="fine">Design targets, not yet demonstrated. Quality is judged against the same dish cooked by a person from the same ingredients.</p>
+  </div>
+</section>
+
+<section id="drawings" class="section">
+  <div class="sec-head reveal"><span class="num">02</span><h2>From the drawing board</h2><p>Public concept diagrams explain the meal cycle, potential deployments and our engineering approach. These illustrations were drawn independently of the engineering geometry; they are not manufacturing or assembly drawings.</p></div>
+  <div class="gtabs reveal" role="tablist">
+    <button class="on" data-g="concept">Product concept</button>
+    <button data-g="use">Use cases</button>
+    <button data-g="engineering">Engineering approach</button>
+  </div>
+  <p class="gnote reveal" id="gnote"></p>
+  <div class="grid reveal" id="grid"></div>
+  <p class="fine">Illustrations describe functions, not geometry, assembly, or physical performance. Detailed engineering records are maintained separately.</p>
+</section>
+<div class="lightbox" id="lb" hidden><button class="lb-x" aria-label="close">×</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
+
+<section id="market" class="section alt">
+  <div class="sec-head reveal"><span class="num">03</span><h2>The market</h2><p>Every day, people spend time and money on meals they do not cook themselves.</p></div>
+  <div class="stats">
+    <div class="stat reveal"><b data-count="23.7" data-dec="1">0</b><span class="unit">M</span><p>single-person households in Japan, our first market</p></div>
+    <div class="stat reveal"><b data-count="220" data-pre="¥">0</b><span class="unit">k</span><p>spent per household each year on ready meals and eating out</p></div>
+    <div class="stat reveal"><b data-count="5.2" data-dec="1" data-pre="¥">0</b><span class="unit">T</span><p>a year: the spending those households put into meals they do not cook</p></div>
+    <div class="stat reveal"><b data-count="3.1" data-dec="1" data-pre="$">0</b><span class="unit">T</span><p>a year: global value of household and commercial kitchen labour <em>(our scenario)</em></p></div>
+  </div>
+  <div class="calc reveal">
+    <h3>Try it: a simple appliance scenario</h3>
+    <div class="row"><label>Adoption among 12.9M single-person households aged 25–64</label><input type="range" id="adopt" min="0.1" max="5" step="0.1" value="0.5"><output id="adopt-o"></output></div>
+    <div class="row"><label>Price per machine</label><input type="range" id="price" min="200" max="800" step="50" value="500"><output id="price-o"></output></div>
+    <div class="result"><span id="units"></span> machines · <strong id="rev"></strong> cumulative hardware sales</div>
+    <p class="fine">Illustrative only. Adoption and price are assumptions, not validated demand. Sources: Japanese census and household-spending surveys as compiled in our business plan; the global figure is a modelled scenario.</p>
+  </div>
+</section>
+
+<section id="why" class="section">
+  <div class="sec-head reveal"><span class="num">04</span><h2>Why SHOKU is different</h2><p>Not a robot arm copying a cook. A machine designed around what machines do well.</p></div>
+  <div class="cards">
+    <article class="card reveal"><div class="ic">0</div><h3>Zero routine upkeep</h3><p>Ingredients go in; meals come out; dishes come back clean. Storage, cooking, serving, waste and washing happen inside one machine, so the only routine job for a person is restocking.</p><span class="fine">engineering target, untested</span></article>
+    <article class="card reveal"><div class="ic">10</div><h3>One machine, ten dishes</h3><p>Gyudon to gratin, carbonara to bibimbap. Each dish is defined by its core elements and judged against the same dish cooked by a person — not by a cooking-robot demo of one recipe.</p><span class="fine">required scope of every design candidate</span></article>
+    <article class="card reveal"><div class="ic">≡</div><h3>Menus are software</h3><p>A dish is a recipe file × ingredient stores × shared cooking stations. New dishes should mean new recipes and ingredients, not new hardware.</p><span class="fine">46–52% of 1,286 surveyed recipes feasible by process in our coverage study, on paper</span></article>
+    <article class="card reveal"><div class="ic">∞</div><h3>Designed by an AI engineering loop</h3><p>Two engineers run many AI design agents in parallel, have them attack each other's designs, and keep only what survives physics and reproduction checks.</p><span class="fine">see below</span></article>
+  </div>
+</section>
+
+<section id="loop" class="section dark">
+  <div class="sec-head reveal"><span class="num">05</span><h2>Our design loop</h2><p>Hardware is slow because every idea must survive physics. We make the AI prove it before we build it. Click a stage.</p></div>
+  <div class="loop">
+    <div class="ring reveal">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="ring-bg" cx="200" cy="200" r="150"/>
+        <circle class="ring-run" cx="200" cy="200" r="150"/>
+      </svg>
+      <div class="ring-center"><img src="assets/mark.svg" alt=""></div>
+      <button class="node" data-i="0" style="--a:-90deg">1</button>
+      <button class="node" data-i="1" style="--a:-18deg">2</button>
+      <button class="node" data-i="2" style="--a:54deg">3</button>
+      <button class="node" data-i="3" style="--a:126deg">4</button>
+      <button class="node" data-i="4" style="--a:198deg">5</button>
+    </div>
+    <div class="panel reveal" id="panel">
+      <p class="stage" id="p-stage"></p>
+      <h3 id="p-title"></h3>
+      <p id="p-text"></p>
+      <div class="metric"><b id="p-metric"></b><span id="p-mlabel"></span></div>
+    </div>
+  </div>
+  <p class="fine center">All results are from CAD, calculation and simulation. Physical validation of cooking quality, cleaning and lifetime cost is our next step.</p>
+</section>
+
+<section id="team" class="section">
+  <div class="sec-head reveal"><span class="num">06</span><h2>Team</h2><p>Two University of Tokyo engineers.</p></div>
+  <div class="team">
+    <div class="person reveal"><div class="avatar">K</div><h3>Kim</h3><p class="role">Co-founder</p><p>Engineering PhD student at the University of Tokyo researching heat transfer, physical modelling and experimental verification. Built SHOKU's multi-agent design and verification workflow.</p></div>
+    <div class="person reveal"><div class="avatar">J</div><h3>Jun</h3><p class="role">Co-founder</p><p>Mechanical engineering master's student at the University of Tokyo, specialising in physical modelling. Designed SHOKU's machine modules and integrated system, and the recipe-coverage model behind “menus are software”.</p></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="assets/logo.png" alt="SHOKU">
+  <p>SHOKU (食の環 · 식의 고리) · Tokyo · 2026</p>
+  <p class="fine">Concept stage. No physical prototype yet; all performance figures are design calculations or simulations, not measurements.</p>
+</footer>
+
+<script src="main.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
